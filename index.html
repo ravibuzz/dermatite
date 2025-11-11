@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Avançado: Dermatite Atópica</title>
+    <!-- Importando o Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        /* Estilos para os botões de opção */
+        .option-btn {
+            @apply w-full text-left p-4 border border-gray-300 rounded-lg shadow-sm bg-white transition-all duration-150 ease-in-out;
+            @apply hover:bg-gray-50 hover:border-gray-400;
+        }
+        /* Estilos aplicados via JS */
+        .option-correct {
+            @apply bg-green-100 border-green-500 text-green-900;
+        }
+        .option-incorrect {
+            @apply bg-red-100 border-red-500 text-red-900;
+        }
+        .option-disabled {
+            @apply opacity-70 cursor-not-allowed;
+        }
+        .explanation-card {
+            @apply mt-2 p-3 rounded-md text-sm;
+        }
+        .explanation-correct {
+            @apply bg-green-50 border border-green-200;
+        }
+        .explanation-incorrect {
+            @apply bg-red-50 border border-red-200;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <header class="bg-white shadow-md">
+        <div class="max-w-5xl mx-auto p-6">
+            <h1 class="text-3xl font-bold text-gray-800">Banco de Questões Avançadas</h1>
+            <h2 class="text-xl font-medium text-blue-700">Fisiopatologia e Terapêutica da Dermatite Atópica</h2>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto p-6">
+        <div id="quiz-container" class="space-y-12">
+            <!-- As seções e perguntas serão injetadas aqui pelo JavaScript -->
+        </div>
+    </main>
+
+    <footer class="text-center p-6 text-gray-500 text-sm">
+        <p>Quiz interativo gerado para fins educacionais.</p>
+    </footer>
+
+    <script>
+        // --- BANCO DE DADOS DAS QUESTÕES ---
+        // Todo o conteúdo foi migrado para esta estrutura de dados.
+        // As explicações para TODAS as alternativas foram criadas como solicitado.
+
+        const quizData = [
+            // SEÇÃO 1
+            {
+                section: "SEÇÃO 1: Definição, Classificação e Quadro Clínico",
+                questions: [
+                    {
+                        id: "q1",
+                        questionText: "Questão 1. Um residente de dermatologia apresenta um caso de uma criança de 8 anos com lesões eczematosas crônicas em fossas antecubitais e poplíteas, prurido intenso que piora à noite e história familiar positiva para asma. Ao discutir a natureza da doença, qual das seguintes afirmações melhor define a complexidade da dermatite atópica (DA)?",
+                        options: [
+                            { text: "A) É fundamentalmente uma doença alérgica de hipersensibilidade tipo I, mediada por IgE, com manifestações cutâneas secundárias à exposição alergênica.", isCorrect: false, explanation: "INCORRETO. Embora a hipersensibilidade tipo I (IgE) possa estar presente em alguns pacientes (DA extrínseca), muitos não têm IgE elevada (DA intrínseca). Portanto, esta definição é reducionista e não se aplica a todos os casos." },
+                            { text: "B) Trata-se de uma doença autoimune clássica, na qual linfócitos T reativos e autoanticorpos IgE contra antígenos epidérmicos causam a inflamação cutânea.", isCorrect: false, explanation: "INCORRETO. Embora possa haver um componente de autorreatividade (IgE contra autoantígenos) em uma parcela de pacientes graves, a DA não é classificada como uma doença autoimune clássica, pois não preenche os critérios para tal." },
+                            { text: "C) É uma doença primariamente autoinflamatória, impulsionada por disfunções nos inflamassomas dos queratinócitos, levando à liberação de alarminas e inflamação estéril.", isCorrect: false, explanation: "INCORRETO. A DA possui, sim, componentes autoinflamatórios importantes (liberação de alarminas como TSLP, IL-33). No entanto, ela também depende crucialmente da imunidade adaptativa (Th2, Th1, Th22), o que a difere das doenças autoinflamatórias puras." },
+                            { text: "D) É uma doença inflamatória crônica imunomediada, heterogênea, resultante da interação complexa entre disfunção de barreira, desregulação imune (inata e adaptativa), disbiose e fatores neuroimunes.", isCorrect: true, explanation: "CORRETO. Esta é a definição mais completa e atual. A DA é heterogênea e sua patogênese é um somatório de múltiplos fatores interligados, o que explica a variedade de fenótipos clínicos e respostas ao tratamento." }
+                        ]
+                    },
+                    {
+                        id: "q2",
+                        questionText: "Questão 2. Um paciente de 30 anos com DA grave relata prurido crônico e implacável, que não responde adequadamente a anti-histamínicos H1. Qual das seguintes explicações fisiopatológicas é a mais acurada para justificar a ineficácia dos anti-histamínicos neste cenário?",
+                        options: [
+                            { text: "A) O prurido na DA é primariamente mediado pela ativação de fibras C amielínicas por bradicinina e substância P, não por histamina.", isCorrect: false, explanation: "INCORRETO. Embora fibras C e neuropeptídeos (como a Substância P) participem da neuroinflamação, a bradicinina não é o mediador primário. O principal é a mediação por citocinas, como a IL-31." },
+                            { text: "B) A histamina está elevada, mas os receptores H1 na pele estão dessensibilizados devido à inflamação crônica, tornando os antagonistas H1 ineficazes.", isCorrect: false, explanation: "INCORRETO. A histamina não é o principal mediador do prurido crônico na DA (embora possa ter papel em flares agudos, especialmente em pacientes com urticária). O problema não é a dessensibilização do receptor, mas sim que a via principal do prurido é outra." },
+                            { text: "C) O prurido na DA é predominantemente neuroimune, mediado por citocinas inflamatórias (como a IL-31) que ativam diretamente as fibras nervosas sensoriais, um mecanismo não histaminérgico.", isCorrect: true, explanation: "CORRETO. O prurido crônico da DA é mediado por uma via neuroimune. Citocinas Th2 e alarminas (como TSLP) induzem a liberação de IL-31, que se liga diretamente a neurônios sensoriais, disparando o sinal de prurido. Esta via não depende de histamina." },
+                            { text: "D) A disfunção da barreira permite a entrada de proteases bacterianas que clivam os receptores de histamina, impedindo a ligação dos anti-histamínicos.", isCorrect: false, explanation: "INCORRETO. Embora proteases (de alérgenos como ácaros ou de bactérias) possam agravar a barreira, não há evidência de que elas ajam clivando receptores H1. A ineficácia dos anti-histamínicos se deve ao fato de a histamina não ser o mediador principal." }
+                        ]
+                    },
+                    {
+                        id: "q3",
+                        questionText: "Questão 3. Durante o exame físico de um paciente com DA de longa data, você observa placas espessadas, hiperpigmentadas e com acentuação das linhas cutâneas (sulcos) na região da nuca e tornozelos. Este achado é conhecido como:",
+                        options: [
+                            { text: "A) Liquenificação, resultante da ativação crônica de queratinócitos e fibroblastos dérmicos pelo ciclo vicioso de prurido-coçadura.", isCorrect: true, explanation: "CORRETO. Esta é a definição clássica de liquenificação. O ato crônico de coçar (estresse mecânico) induz uma resposta de reparo aberrante, com hiperplasia epidérmica (espessamento) e fibrose dérmica, acentuando as linhas da pele." },
+                            { text: "B) Xerose, uma consequência direta da redução de peptídeos antimicrobianos e aumento da perda de água transepidérmica.", isCorrect: false, explanation: "INCORRETO. Xerose é o termo clínico para pele seca, áspera e descamativa. Embora seja um achado central na DA, ela não descreve o espessamento e a acentuação dos sulcos, que são característicos da liquenificação." },
+                            { text: "C) Eczema flexural, caracterizado pela inflamação aguda em áreas de dobra, com exsudação e formação de crostas.", isCorrect: false, explanation: "INCORRETO. Eczema flexural descreve a *localização* típica da DA (dobras) e o aspecto agudo (vermelhidão, exsudação). A liquenificação é um sinal *crônico*." },
+                            { text: "D) Escoriação, um achado primário da doença relacionado à liberação de alarminas epidérmicas.", isCorrect: false, explanation: "INCORRETO. Escoriações são lesões lineares causadas pelo ato agudo de coçar (arranhadura). A liquenificação é o resultado *crônico* desse ato, não a lesão aguda." }
+                        ]
+                    },
+                    {
+                        id: "q4",
+                        questionText: "Questão 4. Um paciente refere piora significativa do prurido e das lesões de DA imediatamente após a prática de exercícios físicos. Ele acredita ter 'alergia ao suor'. Qual é a explicação fisiopatológica correta para esse fenômeno?",
+                        options: [
+                            { text: "A) O suor contém alérgenos específicos que ativam mastócitos dérmicos, levando a uma reação de hipersensibilidade tipo I mediada por IgE.", isCorrect: false, explanation: "INCORRETO. Não existe alergia ao suor propriamente dita. O suor não contém alérgenos que disparam uma resposta IgE-mediada. A reação é irritativa, não alérgica." },
+                            { text: "B) O suor é hipotônico e, ao evaporar, causa um choque osmótico nos queratinócitos, induzindo a liberação de TSLP e IL-33.", isCorrect: false, explanation: "INCORRETO. Embora a evaporação do suor possa contribuir para a xerose, o mecanismo principal da irritação não é o choque osmótico, mas sim a composição química do suor em uma pele já inflamada." },
+                            { text: "C) O pH ácido do suor em uma pele com barreira disfuncional e inflamada atua como um irritante direto, ativando fibras nervosas e exacerbando o prurido, não se tratando de uma alergia verdadeira.", isCorrect: true, explanation: "CORRETO. O suor, por sua composição (pH, sais), age como um irritante direto em uma epiderme que perdeu sua integridade (barreira deficiente) e está inflamada. Isso ativa diretamente as fibras nervosas sensoriais, causando prurido." },
+                            { text: "D) A produção de suor eleva a temperatura cutânea, o que induz diretamente a degranulação de eosinófilos e liberação de neurotoxinas que causam prurido.", isCorrect: false, explanation: "INCORRETO. O calor (e o suor) são gatilhos conhecidos, mas o mecanismo não é a degranulação direta de eosinófilos. O suor age como irritante tópico na pele inflamada." }
+                        ]
+                    },
+                    {
+                        id: "q5",
+                        questionText: "Questão 5. Um paciente adulto com DA grave apresenta níveis séricos elevados de IgE total e IgE específica contra múltiplos aeroalérgenos. Além disso, testes laboratoriais revelam a presença de auto-IgE contra autoantígenos epidérmicos. Como esse achado deve ser interpretado no contexto da patogênese da DA?",
+                        options: [
+                            { text: "A) Confirma que a DA é uma doença autoimune clássica, e o tratamento deve focar na eliminação desses autoanticorpos.", isCorrect: false, explanation: "INCORRETO. A presença de autorreatividade não é suficiente para classificar a DA como uma doença autoimune clássica. A patogênese primária não é a autoimunidade, embora ela possa ser um fator agravante em um subgrupo." },
+                            { text: "B) Indica que o paciente evoluiu para Lúpus Eritematoso Sistêmico, sendo a DA uma manifestação cutânea inicial.", isCorrect: false, explanation: "INCORRETO. Não há relação direta entre DA e Lúpus Eritematoso Sistêmico. A auto-IgE na DA é contra antígenos epidérmicos, não tendo relação com os autoanticorpos (ex: anti-DNA) do lúpus." },
+                            { text: "C) Sugere um subfenótipo de DA com componente de autorreatividade, onde o dano tecidual libera autoantígenos, mas isso não classifica a DA como uma doença autoimune clássica na maioria dos casos.", isCorrect: true, explanation: "CORRETO. Este fenômeno é conhecido como autorreatividade e define um subfenótipo (endotipo) de DA. Acredita-se que a inflamação crônica e o dano à barreira (pela coçadura) liberam autoantígenos que, em um ambiente Th2, induzem a produção de auto-IgE." },
+                            { text: "D) É um achado incidental sem relevância clínica, pois a IgE não desempenha papel patogênico na DA crônica do adulto.", isCorrect: false, explanation: "INCORRETO. A IgE (tanto contra alérgenos quanto contra autoantígenos) tem, sim, relevância clínica, estando associada a fenótipos mais graves e crônicos. Embora a DA intrínseca (sem IgE) exista, a IgE patogênica é central na DA extrínseca." }
+                        ]
+                    }
+                ]
+            },
+            // SEÇÃO 2
+            {
+                section: "SEÇÃO 2: Barreira Cutânea, Genética e Alarminas",
+                questions: [
+                    {
+                        id: "q6",
+                        questionText: "Questão 6. Mutações de perda de função no gene da filagrina (FLG) são o fator de risco genético mais forte conhecido para a DA. Qual das seguintes opções descreve com maior precisão o impacto direto da deficiência de filagrina na fisiopatologia da doença?",
+                        options: [
+                            { text: "A) A deficiência de filagrina leva a uma produção excessiva de peptídeos antimicrobianos, causando uma resposta inflamatória estéril e disbiose.", isCorrect: false, explanation: "INCORRETO. É o oposto. A inflamação Th2 e a disfunção de barreira (associadas à DA) levam a uma *redução* de peptídeos antimicrobianos, facilitando infecções." },
+                            { text: "B) A filagrina é essencial para a formação do envelope cornificado e sua degradação gera fatores de hidratação natural; sua ausência compromete a coesão do estrato córneo e aumenta a perda de água transepidérmica.", isCorrect: true, explanation: "CORRETO. A filagrina tem duas funções: 1. Estrutural (agregar filamentos de queratina) e 2. Geração de Fatores de Hidratação Natural (NMF) após sua proteólise. Sua ausência leva à desestruturação da barreira e xerose severa." },
+                            { text: "C) A ausência de filagrina induz diretamente a polarização de linfócitos T para um perfil Th1 e Th17, explicando as lesões crônicas liquenificadas.", isCorrect: false, explanation: "INCORRETO. A ausência de filagrina (defeito de barreira) permite a entrada de alérgenos e a liberação de alarminas, que induzem primariamente uma resposta Th2, não Th1/Th17. O perfil Th1/Th17 pode surgir depois, na fase crônica." },
+                            { text: "D) A filagrina regula negativamente os receptores Toll-like (TLRs) nos queratinócitos; sua mutação causa ativação descontrolada da imunidade inata.", isCorrect: false, explanation: "INCORRETO. A função principal da filagrina é estrutural e de hidratação. A ativação da imunidade inata ocorre, mas como consequência da barreira rompida, não por uma regulação direta dos TLRs pela filagrina." }
+                        ]
+                    },
+                    {
+                        id: "q7",
+                        questionText: "Questão 7. Além da filagrina, a integridade da barreira lipídica do estrato córneo é crucial. Pacientes com DA apresentam alterações significativas nessa barreira. Qual das seguintes opções melhor descreve essa alteração lipídica?",
+                        options: [
+                            { text: "A) Um aumento na síntese de ceramidas de cadeia longa, levando a uma estrutura lamelar excessivamente rígida e quebradiça.", isCorrect: false, explanation: "INCORRETO. Ocorre o oposto: há uma *redução* na quantidade de ceramidas, especialmente as de cadeia longa, levando a uma barreira desorganizada e permeável." },
+                            { text: "B) Redução na quantidade total e desorganização estrutural das ceramidas e outros lipídios intercelulares, exacerbada por citocinas Th2 (como IL-4 e IL-13) que inibem a diferenciação de queratinócitos.", isCorrect: true, explanation: "CORRETO. A DA é caracterizada por um defeito duplo: 1. Menos lipídios (ceramidas) e 2. Esses lipídios estão desorganizados. As citocinas Th2 (IL-4, IL-13) agravam isso ao inibir as enzimas responsáveis pela síntese de lipídios nos queratinócitos." },
+                            { text: "C) Substituição de lipídios estruturais por colesterol oxidado, que atua como um superantígeno, ativando linfócitos T policlonais.", isCorrect: false, explanation: "INCORRETO. A alteração principal é na composição e quantidade das ceramidas e ácidos graxos, não a substituição por colesterol oxidado. Os superantígenos estão relacionados às toxinas do *S. aureus*." },
+                            { text: "D) Um defeito primário na enzima esfingomielinase, impedindo a produção de qualquer tipo de ceramida e levando ao fenótipo de pele seca.", isCorrect: false, explanation: "INCORRETO. Embora a atividade dessas enzimas possa estar reduzida (muitas vezes pela inflamação Th2), a DA não é causada por um defeito primário *único* nessa enzima, mas por uma desregulação geral da síntese lipídica." }
+                        ]
+                    },
+                    {
+                        id: "q8",
+                        questionText: "Questão 8. O estresse mecânico (coçadura), químico (detergentes) e físico (clima seco) ativa os queratinócitos na pele atópica, que respondem liberando moléculas de alerta. Qual é o papel principal dessas moléculas (TSLP, IL-25, IL-33)?",
+                        options: [
+                            { text: "A) Elas induzem a apoptose de queratinócitos, levando à formação de microfissuras e erosões na epiderme.", isCorrect: false, explanation: "INCORRETO. Essas moléculas são sinais de alerta (alarminas), não indutoras de apoptose. A apoptose pode ocorrer, mas é a inflamação (ex: de células T citotóxicas) que a causa, não as alarminas diretamente." },
+                            { text: "B) Atuam como os principais mediadores do prurido, ligando-se diretamente às fibras nervosas H1-dependentes.", isCorrect: false, explanation: "INCORRETO. Elas contribuem para o prurido, mas *indiretamente*, ao disparar a cascata Th2 que leva à produção de IL-31. Elas não são os mediadores diretos e a via não é H1-dependente." },
+                            { text: "C) São alarminas que sinalizam dano à barreira e estimulam potentemente as células da imunidade inata (ex: ILC2s) a produzir citocinas de perfil Th2, iniciando a cascata inflamatória.", isCorrect: true, explanation: "CORRETO. TSLP, IL-25 e IL-33 são as 'alarminas' epiteliais clássicas. Elas são liberadas por queratinócitos estressados, alertam o sistema imune (especialmente ILC2s e Células Dendríticas) e os instruem a iniciar uma resposta Th2 (IL-4, IL-5, IL-13)." },
+                            { text: "D) Ativam a via do complemento na epiderme, levando à lise de *S. aureus* e controlando a disbiose cutânea.", isCorrect: false, explanation: "INCORRETO. As alarminas são parte da imunidade inata, mas atuam na sinalização celular (via Th2), não na ativação da cascata do complemento." }
+                        ]
+                    },
+                    {
+                        id: "q9",
+                        questionText: "Questão 9. Um estudo genético familiar identifica um paciente com DA de início precoce (antes dos 2 anos), asma grave e alergia alimentar múltipla. Qual dos seguintes achados genéticos é mais provável estar associado a este fenótipo grave e de alta progressão na marcha atópica?",
+                        options: [
+                            { text: "A) Polimorfismo no gene do receptor da histamina H4.", isCorrect: false, explanation: "INCORRETO. Embora o receptor H4 esteja sendo estudado no prurido, polimorfismos nesse gene não são o principal fator de risco genético associado a um fenótipo tão grave de falha de barreira e marcha atópica." },
+                            { text: "B) Mutação de perda de função no gene da filagrina (FLG).", isCorrect: true, explanation: "CORRETO. Mutações de FLG são o fator de risco genético mais forte para DA. Elas estão diretamente associadas a: 1. Início precoce; 2. DA mais grave (maior perda de água); 3. Maior risco de infecções e 4. Maior risco de progressão na marcha atópica (asma, alergia alimentar)." },
+                            { text: "C) Polimorfismo no gene do TNF-alfa.", isCorrect: false, explanation: "INCORRETO. Polimorfismos do TNF-alfa estão mais associados a doenças inflamatórias com perfil Th1/Th17 (como psoríase, artrite reumatoide), e não são o principal fator de risco genético para a DA." },
+                            { text: "D) Mutação no gene da caspase-1 (CASP1) associada a síndromes autoinflamatórias.", isCorrect: false, explanation: "INCORRETO. Mutações na CASP1 estão ligadas a síndromes autoinflamatórias (como CAPS), que têm um perfil inflamatório distinto (baseado em IL-1b) e não seguem a apresentação clínica da DA." }
+                        ]
+                    },
+                    {
+                        id: "q10",
+                        questionText: "Questão 10. A disfunção da barreira na DA não se limita à perda de água; ela também afeta a imunidade inata. Qual é a consequência direta da redução de peptídeos antimicrobianos (AMPs) na pele atópica?",
+                        options: [
+                            { text: "A) Aumento da tolerância imunológica a alérgenos ambientais comuns.", isCorrect: false, explanation: "INCORRETO. Ocorre o oposto: a disfunção da barreira leva à *perda* da tolerância e aumento da sensibilização a alérgenos." },
+                            { text: "B) Redução da ativação de mastócitos, levando a menos urticária.", isCorrect: false, explanation: "INCORRETO. A disfunção da barreira e a inflamação Th2 levam a uma *maior* ativação de mastócitos, não menor." },
+                            { text: "C) Facilitação da colonização por *Staphylococcus aureus* e maior susceptibilidade a infecções cutâneas, como eczema herpético.", isCorrect: true, explanation: "CORRETO. Os AMPs (como defensinas e catelicidinas) são o 'antibiótico natural' da pele. A inflamação Th2 (via IL-4/IL-13) suprime a produção de AMPs, o que permite a hipercolonização por *S. aureus* e aumenta a vulnerabilidade a infecções virais (eczema herpético)." },
+                            { text: "D) Inibição da resposta Th2, deslocando a inflamação para um perfil Th1, mais protetor.", isCorrect: false, explanation: "INCORRETO. A redução de AMPs é uma *consequência* da resposta Th2, não uma causa de inibição dela. A resposta Th2 é dominante e suprime a imunidade inata (AMPs)." }
+                        ]
+                    }
+                ]
+            },
+            // SEÇÃO 3
+            {
+                section: "SEÇÃO 3: Imunologia Adaptativa e Neuroinflamação",
+                questions: [
+                    {
+                        id: "q11",
+                        questionText: "Questão 11. A polarização Th2 é central na fase aguda da DA. As citocinas IL-4 e IL-13 são alvos terapêuticos cruciais por exercerem um efeito deletério direto na barreira epidérmica. Qual é o mecanismo pelo qual IL-4 e IL-13 pioram a função de barreira?",
+                        options: [
+                            { text: "A) Aumentam a produção de filagrina e loricrina, levando a uma queratinização acelerada e disfuncional.", isCorrect: false, explanation: "INCORRETO. Elas fazem o exato oposto: *diminuem* a produção de filagrina, loricrina, involucrina e enzimas de síntese lipídica." },
+                            { text: "B) Inibem a proliferação de *S. aureus* ao aumentar a produção de peptídeos antimicrobianos.", isCorrect: false, explanation: "INCORRETO. Elas também fazem o oposto: *inibem* a produção de peptídeos antimicrobianos, facilitando a proliferação do *S. aureus*." },
+                            { text: "C) Diminuem a produção de proteínas estruturais essenciais (como filagrina, loricrina) e lipídios (ceramidas), prejudicando a diferenciação dos queratinócitos.", isCorrect: true, explanation: "CORRETO. Este é um mecanismo central do ciclo vicioso da DA: a inflamação Th2 (IL-4/IL-13) ativamente sabota a barreira epidérmica ao suprimir os genes responsáveis pela produção de proteínas e lipídios estruturais." },
+                            { text: "D) Induzem a troca de classe de plasmócitos para IgA, causando deposição de complexos imunes na junção dermo-epidérmica.", isCorrect: false, explanation: "INCORRETO. IL-4 e IL-13 induzem a troca de classe para IgE, não IgA. A IgE é central na patogênese da DA extrínseca." }
+                        ]
+                    },
+                    {
+                        id: "q12",
+                        questionText: "Questão 12. Na DA, o prurido é um sintoma dominante. Qual citocina é considerada o principal 'mediador-chave' do prurido na DA, atuando diretamente em neurônios sensoriais, e qual citocina está mais associada ao espessamento epidérmico (liquenificação) observado na fase crônica?",
+                        options: [
+                            { text: "A) Prurido: IL-4; Espessamento: IL-13.", isCorrect: false, explanation: "INCORRETO. Embora IL-4 e IL-13 sejam centrais na inflamação geral da DA e contribuam para o prurido (ao induzir IL-31), elas não são os mediadores diretos do prurido no neurônio (IL-31) nem do espessamento (IL-22)." },
+                            { text: "B) Prurido: IL-31; Espessamento: IL-22.", isCorrect: true, explanation: "CORRETO. A IL-31 é a 'citocina do prurido', ligando-se diretamente a receptores em neurônios sensoriais. A IL-22 (produzida por células Th22 e Th17) atua nos queratinócitos induzindo hiperplasia epidérmica (acantose), o que contribui para a liquenificação." },
+                            { text: "C) Prurido: TSLP; Espessamento: IL-17.", isCorrect: false, explanation: "INCORRETO. TSLP é uma alarmina (inicia a cascata Th2) e contribui para o prurido, mas não é o mediador-chave final. IL-17 (Th17) pode estar presente na fase crônica, mas a IL-22 (Th22) é a principal indutora de hiperplasia epidérmica na DA." },
+                            { text: "D) Prurido: IL-1b (via autoinflamatória); Espessamento: TNF-alfa.", isCorrect: false, explanation: "INCORRETO. Estas citocinas (IL-1b, TNF-alfa) são mais características de outras doenças inflamatórias (como psoríase ou doenças autoinflamatórias) e não são os mediadores principais do prurido e espessamento na DA." }
+                        ]
+                    },
+                    {
+                        id: "q13",
+                        questionText: "Questão 13. Embora a fase aguda da DA seja dominada pela resposta Th2, a fase crônica (lesões liquenificadas) apresenta um perfil imunológico mais complexo. Qual das seguintes opções melhor descreve essa transição para a cronicidade?",
+                        options: [
+                            { text: "A) A cronicidade é marcada por uma supressão completa da resposta Th2 e a predominância exclusiva de uma resposta Th1, similar à psoríase.", isCorrect: false, explanation: "INCORRETO. A resposta Th2 não é suprimida; ela persiste. O que ocorre é a *adição* de outras respostas (Th1, Th22) sobrepostas à resposta Th2 de base, diferentemente da psoríase, que é Th1/Th17." },
+                            { text: "B) A resposta Th2 inicial evolui para incluir respostas Th1, Th17 e Th22, contribuindo para a hiperplasia epidérmica, resistência a infecções e manutenção da inflamação.", isCorrect: true, explanation: "CORRETO. A lesão crônica da DA é imunologicamente mista. A Th2 persiste (mantendo o defeito de barreira), mas a inflamação crônica e a coçadura recrutam células Th1 (IFN-gama) e Th22 (IL-22, causando espessamento). A Th17 também pode aparecer." },
+                            { text: "C) A inflamação crônica é impulsionada por linfócitos B que produzem autoanticorpos IgG4 contra componentes da matriz extracelular.", isCorrect: false, explanation: "INCORRETO. A DA não é uma doença mediada por IgG4. A resposta de anticorpos na DA é dominada pela IgE (via Th2)." },
+                            { text: "D) A fase crônica é caracterizada pela falha dos linfócitos T reguladores (Tregs) em suprimir a resposta imune, levando a uma inflamação Th2 persistente e imutável.", isCorrect: false, explanation: "INCORRETO. Embora uma falha relativa de Tregs possa contribuir, a cronicidade não é apenas uma inflamação Th2 imutável. Ela é marcada pela *evolução* e adição de novos eixos inflamatórios (Th1, Th22) ao perfil Th2." }
+                        ]
+                    },
+                    {
+                        id: "q14",
+                        questionText: "Questão 14. O conceito de 'amplificação central do prurido' é crucial na neuroimunologia da DA. O que esse conceito implica clinicamente?",
+                        options: [
+                            { text: "A) Que o prurido só ocorre quando há um gatilho periférico ativo (ex: suor, alérgeno) tocando a pele.", isCorrect: false, explanation: "INCORRETO. A amplificação central significa justamente o oposto: o sistema nervoso torna-se tão sensibilizado que o prurido pode ocorrer *sem* um gatilho periférico." },
+                            { text: "B) Que o uso de anti-histamínicos é a terapia mais eficaz para o prurido central.", isCorrect: false, explanation: "INCORRETO. O prurido centralizado na DA não é histaminérgico. Portanto, anti-histamínicos não são eficazes para este mecanismo." },
+                            { text: "C) Que os pacientes com DA podem sentir coceira intensa mesmo na ausência de estímulos periféricos, devido à sensibilização neuronal crônica e modificações na sensibilidade central.", isCorrect: true, explanation: "CORRETO. A inflamação periférica crônica e a coçadura constante 'treinam' o sistema nervoso (sensibilização central em gânglios e medula) a disparar sinais de prurido com estímulos mínimos ou mesmo sem estímulo algum (prurido espontâneo)." },
+                            { text: "D) Que o prurido é uma manifestação psicossomática, não estando relacionado à inflamação cutânea.", isCorrect: false, explanation: "INCORRETO. O prurido não é psicossomático, ele tem uma base neurobiológica clara. Ele é *iniciado* pela inflamação cutânea e *perpetuado* por mudanças reais no sistema nervoso (neuroinflamação)." }
+                        ]
+                    },
+                    {
+                        id: "q15",
+                        questionText: "Questão 15. A perda da tolerância imune local na pele atópica significa que a pele reage de forma exagerada a estímulos que seriam inócuos para um indivíduo saudável. Qual é o mecanismo subjacente a essa perda de tolerância?",
+                        options: [
+                            { text: "A) Uma superabundância de células T reguladoras (Tregs) na pele, que suprimem a resposta a patógenos, mas falham em controlar a resposta a alérgenos.", isCorrect: false, explanation: "INCORRETO. O problema é, na verdade, uma *falha* ou insuficiência das Tregs em controlar a resposta Th2, e não uma superabundância." },
+                            { text: "B) Um defeito na barreira cutânea que permite a penetração de irritantes e alérgenos, ativando uma resposta imune adaptativa (predominantemente Th2) em vez da tolerância padrão.", isCorrect: true, explanation: "CORRETO. A pele saudável induz tolerância a estímulos comuns. Na DA, a barreira defeituosa permite que esses estímulos (pólen, ácaros) penetrem e sejam apresentados ao sistema imune em um contexto 'perigoso' (com alarminas), levando à sensibilização (Th2) em vez de tolerância." },
+                            { text: "C) Uma resposta Th17 exacerbada que destrói a microbiota comensal, eliminando os sinais de tolerância microbiana.", isCorrect: false, explanation: "INCORRETO. A resposta primária na perda de tolerância da DA é Th2, não Th17. A disbiose (perda da microbiota) é uma consequência da inflamação Th2 e da falha de barreira, não uma causa via Th17." },
+                            { text: "D) A falha da imunidade inata em reconhecer PAMPs (padrões moleculares associados a patógenos), levando a uma resposta adaptativa compensatória.", isCorrect: false, explanation: "INCORRETO. A imunidade inata *reconhece* os estímulos, mas a resposta é desregulada. A ativação da imunidade inata (via alarminas) é o que *inicia* a resposta adaptativa Th2 patológica." }
+                        ]
+                    }
+                ]
+            },
+            // SEÇÃO 4
+            {
+                section: "SEÇÃO 4: Microbioma e Marcha Atópica",
+                questions: [
+                    {
+                        id: "q16",
+                        questionText: "Questão 16. A disbiose cutânea é uma característica marcante da DA, com uma notável predominância de *Staphylococcus aureus* nas áreas lesionais e não lesionais. Qual é o papel patogênico principal do *S. aureus* neste contexto?",
+                        options: [
+                            { text: "A) O *S. aureus* invade a corrente sanguínea, causando bacteremia crônica que se manifesta como lesões cutâneas.", isCorrect: false, explanation: "INCORRETO. O *S. aureus* na DA causa hipercolonização tópica e infecções superficiais (impetiginização), mas raramente causa bacteremia sistêmica." },
+                            { text: "B) O *S. aureus* compete com a microbiota comensal benéfica (como *S. epidermidis*), mas não contribui diretamente para a inflamação.", isCorrect: false, explanation: "INCORRETO. Ele contribui, e muito, para a inflamação. A simples competição é apenas parte do problema." },
+                            { text: "C) O *S. aureus* atua como patógeno primário, causando infecção dérmica profunda (celulite) em todas as lesões de DA.", isCorrect: false, explanation: "INCORRETO. A colonização não é sinônimo de infecção profunda. O *S. aureus* agrava a DA mesmo sem causar uma celulite ou abscesso." },
+                            { text: "D) O *S. aureus* prolifera excessivamente (hipercolonização) e libera toxinas que atuam como superantígenos, intensificando a inflamação Th2 e o prurido, apesar de ser tecnicamente um comensal.", isCorrect: true, explanation: "CORRETO. Este é o mecanismo. O *S. aureus* (um comensal) se torna prejudicial em excesso. Suas toxinas (superantígenos) ativam linfócitos T de forma maciça e inespecífica, perpetuando a inflamação Th2 e danificando a barreira." }
+                        ]
+                    },
+                    {
+                        id: "q17",
+                        questionText: "Questão 17. A 'Marcha Atópica' descreve a progressão fenotípica de doenças atópicas ao longo da vida. Qual é o mecanismo central proposto que liga a DA na primeira infância ao desenvolvimento subsequente de asma e rinite alérgica?",
+                        options: [
+                            { text: "A) A inflamação sistêmica da DA causa fibrose pulmonar, que se manifesta como asma anos depois.", isCorrect: false, explanation: "INCORRETO. A inflamação da DA é primariamente cutânea (embora tenha marcadores sistêmicos) e não causa fibrose pulmonar. A ligação é imunológica, não fibrótica." },
+                            { text: "B) A sensibilização epicutânea (através da pele) a alérgenos ambientais e alimentares, facilitada pela barreira cutânea defeituosa, predispõe o sistema imune a reagir em outros órgãos (como pulmões e vias aéreas superiores).", isCorrect: true, explanation: "CORRETO. Esta é a hipótese central da marcha atópica. A barreira da pele 'defeituosa' é a porta de entrada para alérgenos (ex: amendoim, ácaros). O sistema imune se sensibiliza (produz Th2 e IgE) na pele. Mais tarde, quando o mesmo alérgeno entra por outra via (ex: respiratória), o corpo já está 'armado' e reage (asma/rinite)." },
+                            { text: "C) O uso de corticoides tópicos para tratar a DA suprime a imunidade cutânea, forçando uma migração de células Th2 para os pulmões.", isCorrect: false, explanation: "INCORRETO. O tratamento adequado da DA (restaurando a barreira e controlando a inflamação) na verdade *previne* a marcha atópica, e não a causa. O corticoide tópico controla a inflamação que levaria à sensibilização." },
+                            { text: "D) A disbiose intestinal, e não cutânea, é a causa primária da marcha atópica, com a DA sendo apenas um marcador de risco, não um causador.", isCorrect: false, explanation: "INCORRETO. A disbiose intestinal pode ser um fator contribuinte, mas a sensibilização *epicutânea* (pela pele) é considerada o mecanismo central que liga a DA (o primeiro passo) às alergias respiratórias (os passos seguintes)." }
+                        ]
+                    },
+                    {
+                        id: "q18",
+                        questionText: "Questão 18. Analisando o gráfico clássico da Marcha Atópica, qual das seguintes afirmações sobre a incidência das doenças atópicas ao longo da idade está correta?",
+                        options: [
+                            { text: "A) A rinite alérgica é tipicamente a primeira manifestação, com pico de incidência aos 2-3 anos de idade.", isCorrect: false, explanation: "INCORRETO. A rinite é, tipicamente, a *última* manifestação, com pico de incidência na adolescência (10-15 anos)." },
+                            { text: "B) A incidência de eczema atópico e alergia alimentar tende a atingir o pico na primeira infância (0-5 anos) e, em muitos casos, diminui posteriormente, enquanto a rinite alérgica tem seu pico de incidência mais tarde (10-15 anos).", isCorrect: true, explanation: "CORRETO. O gráfico mostra exatamente esta sequência: 1º Eczema atópico e Alergia alimentar (pico 0-5 anos), seguido por 2º Asma (pico 5-10 anos) e 3º Rinite (pico 10-15 anos). O eczema e a alergia alimentar frequentemente melhoram com a idade." },
+                            { text: "C) A asma e o eczema atópico têm picos de incidência concomitantes e declinam juntos após os 5 anos de idade.", isCorrect: false, explanation: "INCORRETO. Seus picos não são concomitantes. O eczema atópico atinge o pico *antes* da asma. O pico da asma é mais tardio (idade escolar)." },
+                            { text: "D) Os níveis de IgE no sangue permanecem baixos e estáveis durante toda a infância, independentemente da presença de doenças atópicas.", isCorrect: false, explanation: "INCORRETO. O gráfico mostra uma linha pontilhada indicando que os níveis de IgE tendem a *aumentar* durante a infância em pacientes atópicos, acompanhando a sensibilização." }
+                        ]
+                    },
+                    {
+                        id: "q19",
+                        questionText: "Questão 19. O tratamento precoce e agressivo da DA na infância tem sido proposto como uma estratégia para 'frear' a Marcha Atópica. Qual é a lógica imunológica por trás dessa abordagem?",
+                        options: [
+                            { text: "A) Ao restaurar a barreira cutânea e controlar a inflamação (diminuindo a resposta Th2), busca-se prevenir a sensibilização epicutânea inicial a alérgenos, reduzindo o risco de desenvolvimento de alergias respiratórias e alimentares.", isCorrect: true, explanation: "CORRETO. A lógica é 'fechar a porta'. Ao tratar a DA precocemente (com emolientes e anti-inflamatórios), você restaura a barreira da pele. Se a barreira está intacta, os alérgenos não penetram, a sensibilização epicutânea não ocorre e, teoricamente, o risco da marcha atópica diminui." },
+                            { text: "B) O tratamento elimina o *S. aureus* da pele, que é a causa direta da asma e rinite.", isCorrect: false, explanation: "INCORRETO. O *S. aureus* agrava a DA, mas não é a causa *direta* da asma ou rinite. A lógica do tratamento é prevenir a sensibilização a aeroalérgenos e alimentos, não ao *S. aureus*." },
+                            { text: "C) A fototerapia usada na DA induz tolerância sistêmica em todos os órgãos.", isCorrect: false, explanation: "INCORRETO. A fototerapia tem efeito imunomodulador local (na pele), mas não é usada como prevenção primária da marcha atópica em bebês e não induz tolerância sistêmica global." },
+                            { text: "D) O controle da DA previne a elevação de IgE, que é o único fator causal da marcha atópica.", isCorrect: false, explanation: "INCORRETO. A IgE é um *marcador* e *mediador* da marcha atópica, mas não o *único* fator causal. A marcha é impulsionada pela resposta celular Th2. Controlar a DA reduz a IgE como consequência, não como alvo primário." }
+                        ]
+                    },
+                    {
+                        id: "q20",
+                        questionText: "Questão 20. A baixa diversidade do microbioma cutâneo na DA é um fator agravante. Como a predominância de *S. aureus* se perpetua em detrimento de comensais protetores?",
+                        options: [
+                            { text: "A) As citocinas Th2 (IL-4/IL-13) inibem a produção de peptídeos antimicrobianos (AMPs) que normalmente controlariam o *S. aureus*, favorecendo sua hipercolonização.", isCorrect: true, explanation: "CORRETO. Este é um mecanismo chave. A inflamação Th2 (IL-4/IL-13) suprime a imunidade inata da pele, diminuindo a produção de AMPs. Sem AMPs, o *S. aureus* (que é sensível a eles) prolifera e domina o microbioma, suplantando comensais." },
+                            { text: "B) *S. aureus* produz antibióticos naturais que eliminam todas as outras bactérias e fungos da pele.", isCorrect: false, explanation: "INCORRETO. O *S. aureus* compete pelo espaço, mas ele não elimina os outros comensais por produzir antibióticos. Pelo contrário, comensais como o *S. epidermidis* é que produzem substâncias que tentam controlar o *S. aureus*." },
+                            { text: "C) A pele atópica tem um pH alcalino que favorece exclusivamente o *S. aureus*.", isCorrect: false, explanation: "INCORRETO. A pele saudável é ácida. Na DA, a falha de barreira (ex: deficiência de filagrina) leva a um pH mais alcalino, o que *favorece* o *S. aureus*. No entanto, a causa da perpetuação é a falha da imunidade inata (AMPs) induzida pela Th2." },
+                            { text: "D) A inflamação Th1, não a Th2, é a principal responsável por suprimir os comensais benéficos.", isCorrect: false, explanation: "INCORRETO. É a inflamação Th2 que suprime a imunidade inata (AMPs) e permite a proliferação do *S. aureus*. A inflamação Th1 (IFN-gama) na verdade *aumenta* a produção de alguns AMPs." }
+                        ]
+                    }
+                ]
+            },
+            // SEÇÃO 5
+            {
+                section: "SEÇÃO 5: Princípios de Tratamento e Terapias Tópicas/Fototerapia",
+                questions: [
+                    {
+                        id: "q21",
+                        questionText: "Questão 21. O pilar do cuidado de base para todos os pacientes com DA é a hidratação. Qual é a diferença fundamental entre um 'hidratante' genérico e um 'emoliente' no contexto da DA?",
+                        options: [
+                            { text: "A) Hidratantes aumentam o conteúdo de água, enquanto emolientes são óleos (como óleo corporal) que apenas ocluem, sem restaurar a barreira.", isCorrect: false, explanation: "INCORRETO. Esta é uma visão incompleta. Óleos corporais são mais oclusivos. Os emolientes terapêuticos para DA fazem mais do que ocluir; eles repõem lipídios." },
+                            { text: "B) Emolientes são formulações que repõem os lipídios estruturais da barreira (como ceramidas), restaurando sua função, enquanto 'hidratante' é um termo genérico para aumentar a água.", isCorrect: true, explanation: "CORRETO. 'Hidratante' é um termo amplo. 'Emoliente', no contexto da DA, refere-se a formulações específicas (cremes, loções) que não apenas aumentam a água (umectantes), mas também *repõem os lipídios* da barreira (ceramidas, colesterol, ácidos graxos), 'consertando' a barreira." },
+                            { text: "C) A ingestão oral de água é a forma mais eficaz de hidratação cutânea, tornando os emolientes tópicos secundários.", isCorrect: false, explanation: "INCORRETO. A ingestão oral de água não influencia diretamente a hidratação do estrato córneo. A hidratação da pele na DA deve ser feita topicamente, com emolientes." },
+                            { text: "D) Emolientes contêm corticoides de baixa potência, enquanto hidratantes são veículos inertes.", isCorrect: false, explanation: "INCORRETO. Emolientes são veículos de hidratação, não medicamentos. Eles são usados *junto* com corticoides, mas não os contêm (a menos que seja uma formulação mista prescrita)." }
+                        ]
+                    },
+                    {
+                        id: "q22",
+                        questionText: "Questão 22. Os corticoides tópicos são altamente eficazes no controle das crises de DA. Qual é o mecanismo de ação molecular primário desses medicamentos?",
+                        options: [
+                            { text: "A) Atuam como inibidores da enzima calcineurina, impedindo a ativação dos linfócitos T.", isCorrect: false, explanation: "INCORRETO. Este é o mecanismo de ação dos Inibidores de Calcineurina Tópicos (Tacrolimo, Pimecrolimo), não dos corticoides." },
+                            { text: "B) Ligam-se a receptores de citocinas (IL-4/IL-13), bloqueando a sinalização Th2.", isCorrect: false, explanation: "INCORRETO. Este é o mecanismo de ação de anticorpos monoclonais (biológicos), como o Dupilumabe." },
+                            { text: "C) Diminuem a transcrição de genes que codificam mediadores inflamatórios (citocinas, quimiocinas) ao se ligarem a receptores de glicocorticoides no citoplasma.", isCorrect: true, explanation: "CORRETO. Os corticoides são lipofílicos, entram na célula, ligam-se ao receptor de glicocorticoide (GR) no citoplasma. O complexo migra para o núcleo e atua como fator de transcrição, *desligando* genes pró-inflamatórios (como IL-4, IL-13, TNF-alfa)." },
+                            { text: "D) Aumentam a produção de filagrina e ceramidas pelos queratinócitos.", isCorrect: false, explanation: "INCORRETO. Os corticoides controlam a inflamação, e ao controlar a inflamação (reduzindo IL-4/IL-13), a produção de filagrina e ceramidas pode *melhorar indiretamente*. No entanto, seu mecanismo primário é anti-inflamatório, não um estímulo direto à produção de barreira." }
+                        ]
+                    },
+                    {
+                        id: "q23",
+                        questionText: "Questão 23. Os inibidores de calcineurina tópicos (ex: tacrolimo, pimecrolimo) são uma alternativa aos corticoides, especialmente em áreas sensíveis (face, pálpebras). Como eles atuam?",
+                        options: [
+                            { text: "A) São anti-histamínicos potentes que bloqueiam o prurido de origem histaminérgica.", isCorrect: false, explanation: "INCORRETO. Eles não são anti-histamínicos. Embora reduzam o prurido, fazem isso por modular a inflamação e possivelmente por efeito direto em fibras nervosas, não pela via da histamina." },
+                            { text: "B) Modulam os linfócitos T na pele, reduzindo sua ativação e a produção de citocinas inflamatórias.", isCorrect: true, explanation: "CORRETO. Eles entram no linfócito T e inibem a calcineurina, uma enzima crucial para a ativação do fator de transcrição NFAT. Sem NFAT ativado, o linfócito T não consegue produzir citocinas (como IL-2, IL-4), 'esfriando' a inflamação local." },
+                            { text: "C) São antibióticos que visam especificamente o *S. aureus* na pele.", isCorrect: false, explanation: "INCORRETO. Eles são imunomoduladores, não antibióticos. Não têm ação direta sobre o *S. aureus*." },
+                            { text: "D) Induzem a apoptose de células dendríticas, diminuindo a apresentação de antígenos.", isCorrect: false, explanation: "INCORRETO. Seu alvo principal são os linfócitos T. A fototerapia (UVB) é que tem um efeito de induzir apoptose em células T e diminuir células dendríticas." }
+                        ]
+                    },
+                    {
+                        id: "q24",
+                        questionText: "Questão 24. A fototerapia (UVB ou UVA) é uma opção para DA moderada a grave. Qual dos seguintes mecanismos NÃO é atribuído à fototerapia?",
+                        options: [
+                            { text: "A) Redução da colonização bacteriana (superantígenos) na superfície da pele.", isCorrect: false, explanation: "FALSO. Este *é* um mecanismo da fototerapia. A luz UV (especialmente UVA) tem efeito antimicrobiano, ajudando a reduzir a carga de *S. aureus* e seus superantígenos." },
+                            { text: "B) Efeito imunomodulador, induzindo apoptose de linfócitos T ativados e diminuindo células dendríticas.", isCorrect: false, explanation: "FALSO. Este *é* o principal mecanismo imunomodulador da fototerapia (especialmente UVB), 'desligando' as células inflamatórias na pele." },
+                            { text: "C) Atenuação do prurido por efeito direto nas fibras nervosas.", isCorrect: false, explanation: "FALSO. Este *é* um mecanismo atribuído. A luz UV pode ter um efeito direto nas terminações nervosas da pele, ajudando a atenuar o prurido crônico." },
+                            { text: "D) Aumento da produção de filagrina e ceramidas, restaurando a barreira lipídica.", isCorrect: true, explanation: "CORRETO. Este *não* é um mecanismo de ação da fototerapia. A fototerapia atua na inflamação, na imunidade e no microbioma, mas não age diretamente 'consertando' a barreira lipídica ou aumentando a filagrina (na verdade, UV em excesso pode danificar a barreira)." }
+                        ]
+                    },
+                    {
+                        id: "q25",
+                        questionText: "Questão 25. Um paciente com DA moderada controlada com emolientes e inibidores de calcineurina tópicos em áreas sensíveis apresenta um surto agudo (flare) após um período de estresse. Qual é a conduta terapêutica inicial mais apropriada para o surto?",
+                        options: [
+                            { text: "A) Suspender os inibidores de calcineurina e iniciar fototerapia de urgência.", isCorrect: false, explanation: "INCORRETO. Fototerapia não é um tratamento de 'urgência' para crises agudas; é um tratamento de manutenção. Suspender o tratamento de base também é incorreto." },
+                            { text: "B) Manter o emoliente e introduzir um corticoide tópico de potência adequada para controle rápido da inflamação.", isCorrect: true, explanation: "CORRETO. Esta é a terapia escalonada (step-up). Mantém-se a base (emoliente) e, para o 'fogo' (surto agudo), usa-se um corticoide tópico (o 'extintor') para controle rápido. O inibidor de calcineurina pode ser mantido nas áreas sensíveis." },
+                            { text: "C) Iniciar imediatamente ciclosporina sistêmica para controle do surto extenso.", isCorrect: false, explanation: "INCORRETO. A ciclosporina é uma terapia sistêmica potente, reservada para casos graves e refratários, não para um surto agudo em um paciente com DA moderada controlada topicamente. É um exagero terapêutico." },
+                            { text: "D) Recomendar apenas aumento da ingesta hídrica e repouso, pois a inflamação se resolverá espontaneamente.", isCorrect: false, explanation: "INCORRETO. Um surto de DA é um processo inflamatório que raramente se resolve espontaneamente sem tratamento anti-inflamatório, e a ingesta hídrica não afeta a inflamação cutânea." }
+                        ]
+                    }
+                ]
+            },
+            // SEÇÃO 6
+            {
+                section: "SEÇÃO 6: Terapias Sistêmicas (Não Específicas e Específicas)",
+                questions: [
+                    {
+                        id: "q26",
+                        questionText: "Questão 26. O metotrexato (MTX) é uma terapia sistêmica não específica usada na DA crônica. Seu mecanismo de ação principal neste contexto é:",
+                        options: [
+                            { text: "A) Inibição da enzima di-idrofolato redutase (DHFR), que reduz a proliferação de linfócitos T e tem efeito imunomodulador.", isCorrect: true, explanation: "CORRETO. O MTX, em baixas doses semanais, atua como um antimetabólito (inibidor da DHFR), o que interfere na síntese de DNA e reduz a proliferação de células de divisão rápida, como linfócitos T ativados. Também tem outros efeitos imunomoduladores." },
+                            { text: "B) Bloqueio seletivo da sinalização da IL-31, atuando rapidamente no prurido.", isCorrect: false, explanation: "INCORRETO. Este é o mecanismo de um anticorpo monoclonal específico (anti-IL-31), não do MTX, que é um imunossupressor amplo." },
+                            { text: "C) Inibição da calcineurina sistêmica, com efeito rápido, porém nefrotóxico.", isCorrect: false, explanation: "INCORRETO. Este é o mecanismo da Ciclosporina, não do Metotrexato." },
+                            { text: "D) Um antimetabólito que inibe a síntese de purinas em células B, reduzindo a produção de IgE.", isCorrect: false, explanation: "INCORRETO. Embora o MTX seja um antimetabólito, seu alvo principal são os linfócitos T. Drogas que inibem células B (como Rituximabe) não são tratamento padrão para DA." }
+                        ]
+                    },
+                    {
+                        id: "q27",
+                        questionText: "Questão 27. A ciclosporina é outra terapia sistêmica não específica, conhecida por sua ação rápida no controle de surtos graves. Qual é o seu principal mecanismo de ação e a principal limitação para uso prolongado?",
+                        options: [
+                            { text: "A) Mecanismo: Inibidor da JAK-STAT; Limitação: Risco de infecções fúngicas graves.", isCorrect: false, explanation: "INCORRETO. Este mecanismo descreve os Inibidores de JAK (orais), não a Ciclosporina." },
+                            { text: "B) Mecanismo: Inibidor sistêmico da calcineurina (impede ativação de linfócitos T); Limitação: Nefrotoxicidade e hipertensão.", isCorrect: true, explanation: "CORRETO. A Ciclosporina é um potente inibidor da calcineurina (via sistêmica). Isso impede a ativação dos linfócitos T, tendo uma ação anti-inflamatória muito rápida e forte. Sua principal toxicidade em uso crônico é renal (nefrotoxicidade) e cardiovascular (hipertensão)." },
+                            { text: "C) Mecanismo: Antagonista do TNF-alfa; Limitação: Reativação de tuberculose latente.", isCorrect: false, explanation: "INCORRETO. Este mecanismo descreve os biológicos anti-TNF (usados para psoríase, artrite reumatoide), que geralmente não são eficazes para DA." },
+                            { text: "D) Mecanismo: Inibidor da DHFR; Limitação: Mielossupressão e fibrose hepática.", isCorrect: false, explanation: "INCORRETO. Este mecanismo e limitações descrevem o Metotrexato (MTX)." }
+                        ]
+                    },
+                    {
+                        id: "q28",
+                        questionText: "Questão 28. Ao comparar Metotrexato (MTX) e Ciclosporina para DA grave, qual das seguintes afirmações é clinicamente correta?",
+                        options: [
+                            { text: "A) O MTX tem início de ação muito mais rápido que a Ciclosporina, sendo preferido para resgate clínico em crises agudas.", isCorrect: false, explanation: "INCORRETO. É o oposto. A Ciclosporina é muito mais rápida (dias a semanas), sendo a droga de 'resgate'. O MTX é lento (semanas a meses), sendo de 'manutenção'." },
+                            { text: "B) A Ciclosporina é ideal para terapia de manutenção prolongada (anos), enquanto o MTX é usado apenas em pulsos curtos (semanas).", isCorrect: false, explanation: "INCORRETO. É o oposto. A Ciclosporina é usada em pulsos curtos (meses) devido à toxicidade. O MTX é mais seguro para manutenção prolongada (anos)." },
+                            { text: "C) A Ciclosporina oferece controle rápido de surtos extensos (resgate clínico), mas seu uso prolongado é limitado por toxicidade; o MTX tem efeito mais gradual (semanas) e é mais tolerado para manutenção.", isCorrect: true, explanation: "CORRETO. Esta é a principal diferença clínica: Ciclosporina = rápida, resgate, curto prazo (devido à nefrotoxicidade). MTX = lento, manutenção, longo prazo (com monitoramento hepático)." },
+                            { text: "D) Ambas as drogas são terapias-alvo que bloqueiam especificamente a via Th2, com perfis de segurança idênticos.", isCorrect: false, explanation: "INCORRETO. Nenhuma delas é terapia-alvo; são imunossupressores amplos. Elas afetam todos os linfócitos T, não apenas a via Th2. Seus perfis de segurança são completamente diferentes." }
+                        ]
+                    },
+                    {
+                        id: "q29",
+                        questionText: "Questão 29. Terapias-alvo (biológicos e pequenas moléculas) revolucionaram o tratamento da DA. O Dupilumabe (Dupixent) é um anticorpo monoclonal que bloqueia o receptor de quais citocinas-chave da via Th2?",
+                        options: [
+                            { text: "A) TNF-alfa e IL-17.", isCorrect: false, explanation: "INCORRETO. O bloqueio de TNF-alfa e IL-17 é usado para Psoríase, não para DA. Na verdade, bloquear essas vias pode até piorar a DA em alguns casos." },
+                            { text: "B) IL-31 (receptor do prurido).", isCorrect: false, explanation: "INCORRETO. Existe um biológico que bloqueia o receptor da IL-31 (Nemolizumabe, focado no prurido), mas o Dupilumabe atua 'acima' na cascata Th2." },
+                            { text: "C) IL-4 e IL-13 (bloqueia a subunidade alfa do receptor de IL-4, comum a ambos).", isCorrect: true, explanation: "CORRETO. O Dupilumabe é um anticorpo que bloqueia a subunidade IL-4Rα (Receptor Alfa da IL-4). Esta subunidade é usada tanto pelo receptor da IL-4 quanto pelo receptor da IL-13. Ao bloqueá-la, o Dupilumabe impede a sinalização de *ambas* as citocinas centrais da via Th2." },
+                            { text: "D) IL-22 e TSLP.", isCorrect: false, explanation: "INCORRETO. O bloqueio da TSLP (Tezepelumabe) é usado (principalmente na asma), e o bloqueio da IL-22 está em estudo, mas o Dupilumabe foca no eixo central IL-4/IL-13." }
+                        ]
+                    },
+                    {
+                        id: "q30",
+                        questionText: "Questão 30. Além dos biológicos, os inibidores da Janus Kinase (inibidores de JAK) são terapias-alvo sistêmicas (orais) eficazes. Como essa classe de medicamentos atua na DA?",
+                        options: [
+                            { text: "A) Impedem a transcrição de genes inflamatórios dependentes de corticoides.", isCorrect: false, explanation: "INCORRETO. Eles não atuam na via dos corticoides. Eles atuam na via de sinalização das citocinas." },
+                            { text: "B) Bloqueiam a sinalização intracelular de múltiplas citocinas envolvidas na DA (incluindo da via Th2 e mediadoras de prurido), ao inibir as enzimas JAK que transmitem o sinal do receptor para o núcleo.", isCorrect: true, explanation: "CORRETO. As enzimas JAK são 'mensageiras' intracelulares. Quando uma citocina (como IL-4, IL-13, IL-31, TSLP, IFN-gama) se liga ao seu receptor na superfície da célula, ela ativa as JAKs, que levam o sinal ao núcleo. Os inibidores de JAK bloqueiam essas enzimas, 'cortando os fios' da sinalização de múltiplas citocinas inflamatórias." },
+                            { text: "C) São anticorpos monoclonais que neutralizam as enzimas JAK na circulação sanguínea.", isCorrect: false, explanation: "INCORRETO. Eles não são anticorpos (biológicos). São 'pequenas moléculas' (small molecules) orais que atuam *dentro* da célula. As enzimas JAK estão *dentro* da célula, não na circulação." },
+                            { text: "D) Atuam topicamente, restaurando a produção de ceramidas no estrato córneo.", isCorrect: false, explanation: "INCORRETO. Este é o mecanismo dos emolientes. Embora existam inibidores de JAK tópicos, seu mecanismo é anti-inflamatório (bloqueando a sinalização de citocinas na pele), e não de restauração direta da barreira." }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+
+        // --- LÓGICA DE RENDERIZAÇÃO E INTERATIVIDADE ---
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const quizContainer = document.getElementById('quiz-container');
+
+            // 1. Renderizar todo o quiz
+            quizData.forEach((sectionData) => {
+                // Criar o título da seção
+                const sectionTitle = document.createElement('h2');
+                sectionTitle.className = 'text-2xl font-bold text-gray-700 border-b-2 border-blue-600 pb-2 mb-6';
+                sectionTitle.textContent = sectionData.section;
+                quizContainer.appendChild(sectionTitle);
+
+                // Iterar pelas questões da seção
+                sectionData.questions.forEach((question, questionIndex) => {
+                    // Criar o card da questão
+                    const questionCard = document.createElement('div');
+                    questionCard.className = 'bg-white p-6 rounded-lg shadow-lg border-l-4 border-blue-600';
+                    
+                    // Adicionar o texto da questão
+                    const questionText = document.createElement('p');
+                    questionText.className = 'text-lg font-semibold text-gray-900 mb-5';
+                    questionText.textContent = question.questionText;
+                    questionCard.appendChild(questionText);
+
+                    // Criar o container das opções
+                    const optionsContainer = document.createElement('div');
+                    optionsContainer.className = 'space-y-3';
+                    optionsContainer.id = `options-${question.id}`;
+
+                    // Criar o container das explicações (começa escondido)
+                    const explanationsContainer = document.createElement('div');
+                    explanationsContainer.className = 'mt-5 space-y-2 hidden';
+                    explanationsContainer.id = `explanations-${question.id}`;
+
+                    // Iterar pelas opções
+                    question.options.forEach((option, optionIndex) => {
+                        // Criar o botão da opção
+                        const optionButton = document.createElement('button');
+                        optionButton.type = 'button';
+                        optionButton.className = 'option-btn';
+                        optionButton.innerHTML = `<span class="font-medium">${option.text.substring(0, 3)}</span>${option.text.substring(3)}`;
+                        
+                        // Armazenar dados no botão
+                        optionButton.dataset.questionId = question.id;
+                        optionButton.dataset.correct = option.isCorrect;
+
+                        // Adicionar o evento de clique
+                        optionButton.addEventListener('click', () => handleOptionClick(question.id));
+                        
+                        optionsContainer.appendChild(optionButton);
+
+                        // Criar o card de explicação para esta opção
+                        const explanationCard = document.createElement('div');
+                        explanationCard.className = `explanation-card ${option.isCorrect ? 'explanation-correct' : 'explanation-incorrect'}`;
+                        explanationCard.innerHTML = `<p class="font-semibold">${option.text}</p><p>${option.explanation}</p>`;
+                        explanationsContainer.appendChild(explanationCard);
+                    });
+
+                    questionCard.appendChild(optionsContainer);
+                    questionCard.appendChild(explanationsContainer);
+                    quizContainer.appendChild(questionCard);
+                });
+            });
+        });
+
+        // 2. Função para lidar com o clique na opção
+        function handleOptionClick(questionId) {
+            const optionsContainer = document.getElementById(`options-${questionId}`);
+            const explanationsContainer = document.getElementById(`explanations-${questionId}`);
+            
+            // Mostrar o container de explicações
+            explanationsContainer.classList.remove('hidden');
+
+            // Marcar e desabilitar todos os botões da questão
+            const optionButtons = optionsContainer.querySelectorAll('.option-btn');
+            
+            optionButtons.forEach(button => {
+                button.disabled = true;
+                button.classList.add('option-disabled');
+                
+                if (button.dataset.correct === 'true') {
+                    button.classList.add('option-correct');
+                } else {
+                    button.classList.add('option-incorrect');
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
